@@ -41,18 +41,18 @@ ssh root@你的VPS的IP地址
 > 2.使用CloudFlare绑定域名：这一方法能使用CloudFlare提供的免费防DDOS服务和DNS保护服务，但是由于加入了中转节点，会导致本来延迟就不低（美国东海岸200ms）的连接更慢（虽然有方法缓解，但比较麻烦，这里就不说了）。在CloudFlare注册账号后，点击左侧导航栏-网站-添加站点。输入你的域名，下一步选择Free Plan，继续便可以看到CF提供的两个名称服务器。复制然后回到NameCheap，选择Domain-Nameservers，选择Custom DNS，将两个地址复制到这里，然后回到CF点击继续即可。
 
 ## 第三步：服务搭建
-###STEP0:
+### STEP0:
 SSH连接到服务器后，可以先修改你的VPS的root账号的密码
 ```bash
 passwd
 ```
-###STEP1:
+### STEP1:
 更新系统，以修复所有已知漏洞
 ```bash
 apt update
 apt upgrade -y
 ```
-###STEP2（可选）:
+### STEP2（可选）:
 创建一个新的管理员用户，并关闭root的SSH连接，以避免其他人对你的root账号进行暴力破解
 ```bash
 adduser admin_user #创建新用户用户名称，随便写
@@ -80,7 +80,7 @@ nano /etc/ssh/sshd_config
 ```bash
 systemctl restart sshd
 ```
-###STEP3:
+### STEP3:
 部署个人网页，首先安装Nginx
 ```bash
 sudo apt install nginx -y
@@ -130,7 +130,7 @@ sudo nginx -t
 sudo systemctl restart nginx
 ```
 
-###STEP4（有域名的执行此步骤，否则跳过）:
+### STEP4（有域名的执行此步骤，否则跳过）:
 获取SSL证书，否则浏览器会警告网站不安全（虽然无所谓）
 安装Certbot
 ```bash
@@ -144,7 +144,7 @@ sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com #输入你的域名
 ```bash
 sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com  --register-unsafely-without-email #输入你的域名
 ```
-###STEP5:
+### STEP5:
 安装V2RAY
 ```bash
 sudo bash -c "$(curl -L https://github.com/v2fly/fhs-install-v2ray/raw/master/install-release.sh)" #下载并安装v2ray
@@ -230,7 +230,7 @@ sudo systemctl restart nginx #重启nginx
 ```
 到此就成功部署了v2ray服务，它使用了VLESS、WS、TLS，更加安全，但速度可能会稍稍慢一点。
 
-###STEP6:
+### STEP6:
 在本地电脑配置以连接VPS进行代理
 此处以Clash为例，新建一个文件，命名为config.yaml（名字随意，后缀必须是yaml），输入以下内容
 ```yaml
@@ -271,7 +271,7 @@ rules:
   - MATCH,🚀 延迟优选             # 或者其他代理组
 ```
 在clash里导入config.yaml即可使用
-###STEP7:
+### STEP7:
 部署Qwen3-0.6b的Q8量化版本（勉强能用）
 安装llama.cpp
 ```bash
