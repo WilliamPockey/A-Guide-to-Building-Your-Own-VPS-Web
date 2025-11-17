@@ -35,10 +35,18 @@ ssh root@你的VPS的IP地址
 取消Domain Registration的自动续费（Auto-Renew）
 勾选Domain Privacy的Enable（免费的）
 之后Confirm Order，按照提示信息购买即可
-购买完成后，点击Domain List->你的域名那栏->Manage
+购买完成后，点击Domain List->你的域名那栏->Manage，进入域名管理页面
+<img width="1715" height="565" alt="屏幕截图(587)" src="https://github.com/user-attachments/assets/b91dd73f-6084-4549-9778-e762608a231a" />
+
+
 接下来两种情况随便选择：
 > 1.直接将域名跟你的VPS绑定：点击上方Advanced DNS，点击ADD NEW RECORD。先添加一个A RECORD，HOST设置为@，Value填写你的VPS的IP地址。然后添加一个CNAME RECORD，HOST设置为www，Value填写你的域名，不用加www。
+> ![v2-1e5e296e8b825d0c3b8c72e6512d6cbb_r](https://github.com/user-attachments/assets/824e126e-b4c0-498f-a38c-3c600cde010e)
+
+
 > 2.使用CloudFlare绑定域名：这一方法能使用CloudFlare提供的免费防DDOS服务和DNS保护服务，但是由于加入了中转节点，会导致本来延迟就不低（美国东海岸200ms）的连接更慢（虽然有方法缓解，但比较麻烦，这里就不说了）。在CloudFlare注册账号后，点击左侧导航栏-网站-添加站点。输入你的域名，下一步选择Free Plan，继续便可以看到CF提供的两个名称服务器。复制然后回到NameCheap，选择Domain-Nameservers，选择Custom DNS，将两个地址复制到这里，然后回到CF点击继续即可。
+> <img width="1429" height="803" alt="屏幕截图(588)" src="https://github.com/user-attachments/assets/102f8e81-e278-46cf-a7b6-9aa15bda43b5" />
+
 
 ## 第三步：服务搭建
 ### STEP0:
@@ -312,4 +320,5 @@ curl http://localhost:8060/completion \
 
 ## 参考链接
 > [NameCheap注册、购买及域名设置教程](https://zhuanlan.zhihu.com/p/620554859 "NameCheap注册、购买及域名设置教程")
+> 
 > [实用教程：如何通过CloudFlare添加自己的域名站点，创建自定义域访问Workers服务](https://blog.cmyang.cn/archives/cloudflare-custom-domain "实用教程：如何通过CloudFlare添加自己的域名站点，创建自定义域访问Workers服务")
